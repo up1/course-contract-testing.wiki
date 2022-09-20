@@ -13,6 +13,7 @@ $npm i -D jest nock supertest
 
 ### Login service
 
+component.test.js
 ```
 const UserService = require("../gateway");
 const nock = require("nock");
@@ -46,6 +47,22 @@ Run test
 $npm run consumer-component-test
 ```
 
+Update gateway.js
+```
+const axios = require("axios");
+
+function UserService(api_server_url) {
+  this.AXIOS = axios.create({ baseURL: api_server_url });
+  this.getUserById = (id) => {
+    return this.AXIOS.get(`/users/${id}`)
+      .then((res) => res.data)
+      .catch((error) => {
+        return { code: 404 }
+      });
+  };
+}
+module.exports = UserService;
+```
 
 ### User service
 
