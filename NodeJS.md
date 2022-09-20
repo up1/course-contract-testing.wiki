@@ -295,6 +295,22 @@ Run to verify API from contract file
 $npm run provider-contract-test
 ```
 
+Update user service to handle case 404 :: user not found
+```
+server.get("/users/:id", (req, res) => {
+  if(req.params.id == 1) {
+    res.json({
+          user: "somkiat",
+          name: "Somkiat Pui",
+          role: "admin"
+        });
+  } else {
+    res.status(404).send('User not found')
+  }
+});
+```
+
+
 ## Step 5 :: Publish contract file to Pact Broker
 
 TODO
