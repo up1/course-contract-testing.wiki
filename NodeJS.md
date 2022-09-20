@@ -96,3 +96,126 @@ $npm run provider-component-test
 ```
 
 ## Step 3 :: Contract testing with Pact
+
+```
+$npm i -D @pact-foundation/pact
+```
+
+### Create contract test from consumer side (Login service)
+* Success :: Get user by id
+* Failure :: User not found
+
+consumer-pact.test.js
+```
+const UserService = require("../../gateway");
+const path = require("path");
+const {
+  PactV3,
+  MatchersV3,
+  SpecificationVersion,
+} = require("@pact-foundation/pact");
+const { eachLike, like } = MatchersV3;
+
+const provider = new PactV3({
+  consumer: "login-service",
+  provider: "user-service",
+  log: path.resolve(process.cwd(), "logs", "pact.log"),
+  logLevel: "warn",
+  dir: path.resolve(process.cwd(), "pacts"),
+  spec: SpecificationVersion.SPECIFICATION_VERSION_V2,
+});
+
+test("Success to get user detail", async () => {
+  // set up Pact interactions
+  await provider.addInteraction({
+    states: [{ description: "user exist" }],
+    uponReceiving: "get user by id",
+    withRequest: {
+      method: "GET",
+      path: "/users/1",
+    },
+    willRespondWith: {
+      status: 200,
+      headers: {
+        "Content-Type": "application/json; charset=utf-8",
+      },
+      body: like({
+        user: "somkiat",
+        name: "Somkiat Pui",
+        role: "admin",
+      }),
+    },
+  });
+
+  await provider.executeTest(async (mockService) => {
+    const service = new UserService(mockService.url);
+    // make request to Pact mock server
+    const user = await service.getUserById(1);
+    expect(user).toStrictEqual(
+      {
+        user: "somkiat",
+        name: "Somkiat Pui",
+        role: "admin",
+      }
+    );
+  });
+});    
+
+```
+
+Run contract test
+```
+$npm run consumer-contract-test   
+```
+
+Result :: PASS
+* contract file in folder `pacts`
+```
+{
+  "consumer": {
+    "name": "login-service"
+  },
+  "interactions": [
+    {
+      "description": "get user by id",
+      "providerState": "user exist",
+      "request": {
+        "method": "GET",
+        "path": "/users/1"
+      },
+      "response": {
+        "body": {
+          "name": "Somkiat Pui",
+          "role": "admin",
+          "user": "somkiat"
+        },
+        "headers": {
+          "Content-Type": "application/json; charset=utf-8"
+        },
+        "matchingRules": {
+          "$.body": {
+            "match": "type"
+          }
+        },
+        "status": 200
+      }
+    }
+  ],
+  "metadata": {
+    "pact-js": {
+      "version": "10.1.3"
+    },
+    "pactRust": {
+      "ffi": "0.3.11",
+      "models": "0.4.5"
+    },
+    "pactSpecification": {
+      "version": "2.0.0"
+    }
+  },
+  "provider": {
+    "name": "user-service"
+  }
+}
+```
+
