@@ -326,7 +326,7 @@ server.get("/users/:id", (req, res) => {
 
 ### Create docker-compose.yml
 * PostgreSQL
-* Pack broker
+* [Pack broker](https://docs.pact.io/pact_broker)
 * [Pack broker client](https://github.com/pact-foundation/pact_broker-client)
 
 ```
