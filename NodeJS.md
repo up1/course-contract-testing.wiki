@@ -116,6 +116,8 @@ $npm i -D @pact-foundation/pact
 * Success :: Get user by id
 * Failure :: User not found
 
+* See detail of [Pact Matching](https://docs.pact.io/implementation_guides/javascript/docs/matching)
+
 consumer-pact.test.js
 ```
 const UserService = require("../../gateway");
