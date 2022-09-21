@@ -15,8 +15,11 @@ GET /users/:id
 
 ## Step 2 :: Contract testing with Pact in Consumer side
 
-```
+First :: Install [Pact mock service](https://github.com/pact-foundation/pact-mock_service)
 
+Second create the contract from test
+```
+$go test ./login_service
 ```
 
 ### Create contract test from consumer side (Login service)
@@ -25,7 +28,7 @@ GET /users/:id
 
 * See detail of [Pact Matching](https://docs.pact.io/implementation_guides/javascript/docs/matching)
 
-consumer-pact.test.go
+consumer_pact_test.go
 ```
 
 
@@ -33,24 +36,16 @@ consumer-pact.test.go
 
 Run contract test
 ```
-$
+$go test ./login_service
 ```
 
 Result :: PASS
 * contract file in folder `pacts`
-```
-
-```
-
-### Add failure case in contract test
-* User not found
-
-```
-
-```
 
 ## Step 3 :: Contract testing with Pact in Provider side
 * Try to verify the provider APIs with contract file
+
+First :: Install [Pact provider verifier](https://github.com/pact-foundation/pact-provider-verifier)
 
 user_pact_test.go
 ```
@@ -60,12 +55,7 @@ user_pact_test.go
 
 Run to verify API from contract file
 ```
-$
-```
-
-Update user service to handle case 404 :: user not found
-```
-
+$go test ./user_service
 ```
 
 
