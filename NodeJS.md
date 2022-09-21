@@ -2,6 +2,19 @@
 
 ## Step 1 :: [Example code](https://github.com/up1/course-contract-testing/tree/main/workshop/nodejs)
 
+package.json
+```
+"scripts": {
+    "consumer-run": "node login-service/",
+    "consumer-component-test": "jest --testPathPattern=login-service/tests/component-tests",
+    "consumer-contract-test": "jest --testPathPattern=login-service/tests/contract-tests",
+
+    "provider-run": "node user-service/",
+    "provider-component-test": "jest --testPathPattern=user-service/tests/component-tests",
+    "provider-contract-test": "jest --testTimeout=10000 --testPathPattern=user-service/tests/contract-tests"
+  }
+```
+
 ### API specification for User service
 
 ```
