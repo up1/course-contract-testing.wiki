@@ -324,6 +324,47 @@ server.get("/users/:id", (req, res) => {
 
 ## Step 5 :: Publish contract file to Pact Broker
 
-TODO
+### Create docker-compose.yml
+* PostgreSQL
+* Pack broker
+* [Pack broker client](https://github.com/pact-foundation/pact_broker-client)
+
+```
+version: "3"
+
+services:
+  postgres:
+    image: postgres
+    healthcheck:
+      test: psql postgres --command "select 1" -U postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: postgres
+
+  pact_broker:
+    image: pactfoundation/pact-broker
+    ports:
+      - 8000:9292
+    environment:
+      PACT_BROKER_BASIC_AUTH_USERNAME: pact_workshop
+      PACT_BROKER_BASIC_AUTH_PASSWORD: pact_workshop
+      PACT_BROKER_DATABASE_USERNAME: postgres
+      PACT_BROKER_DATABASE_PASSWORD: password
+      PACT_BROKER_DATABASE_HOST: postgres
+      PACT_BROKER_DATABASE_NAME: postgres
+
+  pact_broker_client:
+    image: pactfoundation/pact-cli
+    environment:
+      PACT_BROKER_BASE_URL: http://pact_broker:9292
+      PACT_BROKER_USERNAME: pact_workshop
+      PACT_BROKER_PASSWORD: pact_workshop
+    command: 'publish /pacts --consumer-app-version 1.0.0'
+    volumes:
+      - ./pacts:/pacts
+```
 
 
