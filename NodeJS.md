@@ -356,7 +356,7 @@ services:
       PACT_BROKER_DATABASE_HOST: postgres
       PACT_BROKER_DATABASE_NAME: postgres
 
-  pact_broker_client:
+  pact_broker_publish:
     image: pactfoundation/pact-cli
     environment:
       PACT_BROKER_BASE_URL: http://pact_broker:9292
@@ -365,6 +365,16 @@ services:
     command: 'publish /pacts --consumer-app-version 1.0.0'
     volumes:
       - ./pacts:/pacts
+
+  pact_broker_verify:
+    image: pactfoundation/pact-cli
+    environment:
+      PACT_BROKER_BASE_URL: http://pact_broker:9292
+      PACT_BROKER_USERNAME: pact_workshop
+      PACT_BROKER_PASSWORD: pact_workshop
+      PACT_BROKER_PUBLISH_VERIFICATION_RESULTS: true
+    command: 'verify  --provider-base-url http://host.docker.internal:4000 --provider user-service --provider-app-version 1.0.0 --wait 10'
+    
 ```
 
 Run container of PostgreSQL
