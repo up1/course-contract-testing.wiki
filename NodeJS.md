@@ -408,3 +408,51 @@ nodejs-pact_broker_publish-1 exited with code 0
 
 Go to Pact broser server = http://localhost:8000/
 
+## Step 6 :: Verify pact
+* Start provider (User service)
+* Send result from verify the provider API to Packer broker server
+
+Start user service
+```
+$npm run provider-run
+```
+
+Verify the provider APIs
+```
+$docker compose up pact_broker_verify --remove-orphans
+
+[+] Running 1/0
+ ⠿ Container nodejs-pact_broker_verify-1  Created                                                        0.0s
+Attaching to nodejs-pact_broker_verify-1
+nodejs-pact_broker_verify-1  | INFO: Polling for up to 10 seconds for provider to become available at host.docker.internal:4000...
+nodejs-pact_broker_verify-1  | INFO: Provider available, proceeding with verifications
+nodejs-pact_broker_verify-1  | INFO: Fetching pacts for user-service from http://pact_broker:9292 with the selection criteria:
+nodejs-pact_broker_verify-1  | INFO: Reading pact at http://pact_workshop:*****@pact_broker:9292/pacts/provider/user-service/consumer/login-service/pact-version/44b4db5c5524258b7e907396b575d09ff225f780/metadata/c1tdW2xdPXRydWUmc1tdW2N2XT05
+nodejs-pact_broker_verify-1  | WARN: Please note: we are tracking events anonymously to gather important usage statistics like Pact-Ruby version
+nodejs-pact_broker_verify-1  |                 and operating system. To disable tracking, set the 'PACT_DO_NOT_TRACK' environment
+nodejs-pact_broker_verify-1  |                 variable to 'true'.
+nodejs-pact_broker_verify-1  |
+nodejs-pact_broker_verify-1  | DEBUG: The pact at http://pact_broker:9292/pacts/provider/user-service/consumer/login-service/pact-version/44b4db5c5524258b7e907396b575d09ff225f780 is being verified because the pact content belongs to the consumer version matching the following criterion:
+nodejs-pact_broker_verify-1  |     * latest version of login-service that has a pact with user-service (1.0.0)
+nodejs-pact_broker_verify-1  |
+nodejs-pact_broker_verify-1  | Verifying a pact between login-service and user-service
+nodejs-pact_broker_verify-1  |   Given user exist
+nodejs-pact_broker_verify-1  |     get user by id
+nodejs-pact_broker_verify-1  |       with GET /users/1
+nodejs-pact_broker_verify-1  |         returns a response which
+nodejs-pact_broker_verify-1  | WARN: Skipping set up for provider state 'user exist' for consumer 'login-service' as there is no --provider-states-setup-url specified.
+nodejs-pact_broker_verify-1  |           has status code 200
+nodejs-pact_broker_verify-1  |           has a matching body
+nodejs-pact_broker_verify-1  |           includes headers
+nodejs-pact_broker_verify-1  |             "Content-Type" which equals "application/json; charset=utf-8"
+nodejs-pact_broker_verify-1  |   Given user not found
+nodejs-pact_broker_verify-1  |     get user by id = 2
+nodejs-pact_broker_verify-1  |       with GET /users/2
+nodejs-pact_broker_verify-1  |         returns a response which
+nodejs-pact_broker_verify-1  | WARN: Skipping set up for provider state 'user not found' for consumer 'login-service' as there is no --provider-states-setup-url specified.
+nodejs-pact_broker_verify-1  |           has status code 404
+nodejs-pact_broker_verify-1  |
+nodejs-pact_broker_verify-1  | 2 interactions, 0 failures
+nodejs-pact_broker_verify-1  | INFO: Verification results published to http://pact_broker:9292/pacts/provider/user-service/consumer/login-service/pact-version/44b4db5c5524258b7e907396b575d09ff225f780/verification-results/208
+```
+
