@@ -367,4 +367,42 @@ services:
       - ./pacts:/pacts
 ```
 
+Run container of PostgreSQL
+```
+$docker compose up -d postgres
+$docker compose ps
+
+NAME                          COMMAND                  SERVICE              STATUS              PORTS
+nodejs-postgres-1             "docker-entrypoint.s…"   postgres             running (healthy)   0.0.0.0:5432->
+```
+
+Run container of Pact broker
+```
+$docker compose up -d pact_broker
+$docker compose ps
+
+NAME                          COMMAND                  SERVICE              STATUS              PORTS
+nodejs-pact_broker-1          "sh ./entrypoint.sh …"   pact_broker          running             0.0.0.0:8000->9292/tcp
+nodejs-postgres-1             "docker-entrypoint.s…"   postgres             running (healthy)   0.0.0.0:5432->
+```
+
+Publish contract from folder `/pacts` to Pact broker
+```
+$docker compose up pact_broker_publish --remove-orphans
+
+[+] Running 2/0
+ ⠿ Container nodejs-pact_broker_client-1   Removed                                                                           0.0s
+ ⠿ Container nodejs-pact_broker_publish-1  Created                                                                           0.0s
+Attaching to nodejs-pact_broker_publish-1
+nodejs-pact_broker_publish-1  | Updated login-service version 1.0.0
+nodejs-pact_broker_publish-1  |   Next steps:
+nodejs-pact_broker_publish-1  |     Configure the version branch to be the value of your repository branch.
+nodejs-pact_broker_publish-1  | Pact successfully republished for login-service version 1.0.0 and provider user-service with no content changes.
+nodejs-pact_broker_publish-1  |   View the published pact at http://pact_broker:9292/pacts/provider/user-service/consumer/login-service/version/1.0.0
+nodejs-pact_broker_publish-1  |   Events detected: contract_published
+nodejs-pact_broker_publish-1  |   Next steps:
+nodejs-pact_broker_publish-1  |     * Add Pact verification tests to the user-service build. See https://docs.pact.io/go/provider_verification
+nodejs-pact_broker_publish-1  |     * Configure separate user-service pact verification build and webhook to trigger it when the pact content changes. See https://docs.pact.io/go/webhooks
+nodejs-pact_broker_publish-1 exited with code 0
+```
 
