@@ -19,7 +19,7 @@ First :: Install [Pact mock service](https://github.com/pact-foundation/pact-moc
 
 Second create the contract from test
 ```
-$go test ./login_service
+$go test ./... -count=1  -tags=consumer -v
 ```
 
 ### Create contract test from consumer side (Login service)
@@ -36,7 +36,7 @@ consumer_pact_test.go
 
 Run contract test
 ```
-$go test ./login_service
+$go test ./... -count=1  -tags=consumer -v
 ```
 
 Result :: PASS
@@ -55,7 +55,7 @@ user_pact_test.go
 
 Run to verify API from contract file
 ```
-$go test ./user_service
+$go test ./... -count=1  -tags=provider -v
 ```
 
 
