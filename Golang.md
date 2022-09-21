@@ -26,7 +26,7 @@ $go test ./login_service
 * Success :: Get user by id
 * Failure :: User not found
 
-* See detail of [Pact Matching](https://docs.pact.io/implementation_guides/javascript/docs/matching)
+* See detail of [Pact Go](https://docs.pact.io/implementation_guides/go)
 
 consumer_pact_test.go
 ```
