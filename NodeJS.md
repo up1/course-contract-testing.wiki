@@ -406,3 +406,5 @@ nodejs-pact_broker_publish-1  |     * Configure separate user-service pact verif
 nodejs-pact_broker_publish-1 exited with code 0
 ```
 
+Go to Pact broser server = http://localhost:8000/
+
