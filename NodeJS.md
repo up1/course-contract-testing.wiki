@@ -2,6 +2,17 @@
 
 ## Step 1 :: [Example code](https://github.com/up1/course-contract-testing/tree/main/workshop/nodejs)
 
+### API specification for User service
+
+```
+GET /users/:id
+{
+    "user": "somkiat",
+    "name": "Somkiat Pui",
+    "role": "admin"
+}
+```
+
 ## Step 2 :: Component testing 
 * [Nock](https://www.npmjs.com/package/nock)
 * [Super test](https://www.npmjs.com/package/supertest)
