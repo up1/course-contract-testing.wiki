@@ -30,8 +30,61 @@ $go test ./... -count=1  -tags=consumer -v
 
 consumer_pact_test.go
 ```
+func TestClientPact_GetUserById(t *testing.T) {
+	t.Run("user exists", func(t *testing.T) {
+		pact.
+			AddInteraction().
+			Given("User somkiat exists").
+			UponReceiving("A request to get user id = 1 as Somkiat").
+			WithRequest(request{
+				Method: "GET",
+				Path:   term("/users/1", "/users/[0-9]+"),
+			}).
+			WillRespondWith(dsl.Response{
+				Status:  200,
+				Body:    dsl.Match(login_service.User{}),
+				Headers: commonHeaders,
+			})
+		id := 1
+		err := pact.Verify(func() error {
+			user, err := client.GetUser(id)
 
+			// Assert basic fact
+			if user.User != "somkiat" {
+				return fmt.Errorf("wanted user somkiat but got %v", user.User)
+			}
 
+			return err
+		})
+
+		if err != nil {
+			t.Fatalf("Error on Verify: %v", err)
+		}
+	})
+
+	t.Run("the user does not exist", func(t *testing.T) {
+		pact.
+			AddInteraction().
+			Given("User does not exist").
+			UponReceiving("A request to get user id = 2").
+			WithRequest(request{
+				Method: "GET",
+				Path:   term("/users/2", "/users/[0-9]+"),
+			}).
+			WillRespondWith(dsl.Response{
+				Status:  404,
+			})
+
+		err := pact.Verify(func() error {
+			_, err := client.GetUser(2)
+
+			return err
+		})
+
+		assert.Equal(t, login_service.ErrNotFound, err)
+	})
+
+}
 ```
 
 Run contract test
@@ -49,8 +102,23 @@ First :: Install [Pact provider verifier](https://github.com/pact-foundation/pac
 
 user_pact_test.go
 ```
+func TestPactProvider(t *testing.T) {
+	go startInstrumentedProvider()
 
+	pact := createPact()
 
+	// Verify the Provider - Tag-based Published Pacts for any known consumers
+	_, err := pact.VerifyProvider(t, types.VerifyRequest{
+		ProviderBaseURL: fmt.Sprintf("http://127.0.0.1:%d", port),
+		Tags:            []string{"master"},
+		PactURLs:        []string{filepath.FromSlash(fmt.Sprintf("%s/login-service-user-service.json", pactDir))},
+		ProviderVersion: "1.0.0",
+	})
+
+	if err != nil {
+		t.Error(err)
+	}
+}
 ```
 
 Run to verify API from contract file
