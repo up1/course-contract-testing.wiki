@@ -431,6 +431,11 @@ nodejs-pact_broker_publish-1  |     * Configure separate user-service pact verif
 nodejs-pact_broker_publish-1 exited with code 0
 ```
 
+Publish with cli
+```
+$./pact-broker publish ../../Consumer1/pacts --consumer-app-version 1.0 --broker-base-url http://188.166.221.225:8000 --broker-username pact_workshop --broker-password pact_workshop
+```
+
 Go to Pact broser server = http://localhost:8000/
 
 ## Step 6 :: Verify pact
@@ -479,5 +484,10 @@ nodejs-pact_broker_verify-1  |           has status code 404
 nodejs-pact_broker_verify-1  |
 nodejs-pact_broker_verify-1  | 2 interactions, 0 failures
 nodejs-pact_broker_verify-1  | INFO: Verification results published to http://pact_broker:9292/pacts/provider/user-service/consumer/login-service/pact-version/44b4db5c5524258b7e907396b575d09ff225f780/verification-results/208
+```
+
+Verify with cli
+```
+$./pact-provider-verifier --provider-base-url https://localhost:7072 --pact-broker-base-url http://188.166.221.225:8000 --broker-username pact_workshop --broker-password pact_workshop --provider ServiceA --wait 10 --publish-verification-resultstrue --provider-app-version 1.0.0 
 ```
 
