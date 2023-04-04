@@ -362,7 +362,7 @@ services:
   pact_broker:
     image: pactfoundation/pact-broker
     ports:
-      - 8000:9292
+      - 9292:9292
     environment:
       PACT_BROKER_BASIC_AUTH_USERNAME: pact_workshop
       PACT_BROKER_BASIC_AUTH_PASSWORD: pact_workshop
@@ -407,7 +407,7 @@ $docker compose up -d pact_broker
 $docker compose ps
 
 NAME                          COMMAND                  SERVICE              STATUS              PORTS
-nodejs-pact_broker-1          "sh ./entrypoint.sh …"   pact_broker          running             0.0.0.0:8000->9292/tcp
+nodejs-pact_broker-1          "sh ./entrypoint.sh …"   pact_broker          running             0.0.0.0:9292->9292/tcp
 nodejs-postgres-1             "docker-entrypoint.s…"   postgres             running (healthy)   0.0.0.0:5432->
 ```
 
@@ -433,10 +433,10 @@ nodejs-pact_broker_publish-1 exited with code 0
 
 Publish with cli
 ```
-$./pact-broker publish ../../Consumer1/pacts --consumer-app-version 1.0 --broker-base-url http://188.166.221.225:8000 --broker-username pact_workshop --broker-password pact_workshop
+$./pact-broker publish ../../Consumer1/pacts --consumer-app-version 1.0 --broker-base-url http://188.166.221.225:9292 --broker-username pact_workshop --broker-password pact_workshop
 ```
 
-Go to Pact broser server = http://localhost:8000/
+Go to Pact broser server = http://localhost:9292/
 
 ## Step 6 :: Verify pact
 * Start provider (User service)
@@ -488,6 +488,6 @@ nodejs-pact_broker_verify-1  | INFO: Verification results published to http://pa
 
 Verify with cli
 ```
-$./pact-provider-verifier --provider-base-url https://localhost:7072 --pact-broker-base-url http://188.166.221.225:8000 --broker-username pact_workshop --broker-password pact_workshop --provider ServiceA --wait 10 --publish-verification-resultstrue --provider-app-version 1.0.0 
+$./pact-provider-verifier --provider-base-url https://localhost:7072 --pact-broker-base-url http://188.166.221.225:9292 --broker-username pact_workshop --broker-password pact_workshop --provider ServiceA --wait 10 --publish-verification-resultstrue --provider-app-version 1.0.0 
 ```
 
