@@ -229,7 +229,7 @@ Go to Pact broser server = http://localhost:8000/
 
 Start user service
 ```
-$npm run provider-run
+$go run cmd/user/main.go
 ```
 
 Verify the provider APIs
