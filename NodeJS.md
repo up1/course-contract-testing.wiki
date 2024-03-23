@@ -431,7 +431,7 @@ nodejs-pact_broker_publish-1  |     * Configure separate user-service pact verif
 nodejs-pact_broker_publish-1 exited with code 0
 ```
 
-Publish with cli
+Publish with [Pact Broker CLI](https://github.com/pact-foundation/pact-ruby-standalone)
 ```
 $./pact-broker publish ../../Consumer1/pacts --consumer-app-version 1.0 --broker-base-url http://188.166.221.225:9292 --broker-username pact_workshop --broker-password pact_workshop
 ```
