@@ -488,6 +488,6 @@ nodejs-pact_broker_verify-1  | INFO: Verification results published to http://pa
 
 Verify with cli
 ```
-$./pact-provider-verifier --provider-base-url https://localhost:7072 --pact-broker-base-url http://188.166.221.225:9292 --broker-username pact_workshop --broker-password pact_workshop --provider ServiceA --wait 10 --publish-verification-resultstrue --provider-app-version 1.0.0 
+$./pact-provider-verifier --provider-base-url https://localhost:7072 --pact-broker-base-url http://188.166.221.225:9292 --broker-username pact_workshop --broker-password pact_workshop --provider ServiceA --wait 10 --publish-verification-resultstrue --provider-app-version 1.0.0 --wait 10 
 ```
 
